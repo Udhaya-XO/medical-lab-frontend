@@ -5,16 +5,22 @@ import "../components/Layout.css";
 
 export default function PatientDashboard() {
   const user = JSON.parse(localStorage.getItem("user"));
-  const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(null);
   const navigate = useNavigate();
 
+  const loading = loaded?.userId !== user.id;
+  const bookings = loading ? [] : loaded.bookings;
+
   useEffect(() => {
-    setLoading(true);
+    let active = true;
     getUserBookings(user.id)
-      .then(res => setBookings(res.data))
-      .catch(() => setBookings([]))
-      .finally(() => setLoading(false));
+      .then(res => {
+        if (active) setLoaded({ userId: user.id, bookings: res.data });
+      })
+      .catch(() => {
+        if (active) setLoaded({ userId: user.id, bookings: [] });
+      });
+    return () => { active = false; };
   }, [user.id]);
 
   const total = bookings.length;
