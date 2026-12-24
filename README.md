@@ -62,7 +62,15 @@ npm run lint     # run static lint checks
 
 ## Verification and limitations
 
-The imported application source and dependency lock were inspected for this portfolio copy. Existing client-side role checks and registration forms demonstrate workflow design, not production authorization. Use a synthetic dataset, and implement server-side authorization, validated file uploads, hardened session handling and audit logging before any real-world medical use. API integration and deployment have not been verified.
+**Local verification — 24 December 2026**
+
+| Check | Result |
+| --- | --- |
+| Clean dependency restore (`npm ci --ignore-scripts`) | Passed; 184 packages installed |
+| Static lint (`npm run lint`) | Passed after correcting two original dashboard effect issues |
+| Production compilation (`npm run build`) | Passed; 108 modules transformed using Vite 7.3.0, Node.js 24.24.0 |
+
+The imported application source and dependency lock were inspected for this portfolio copy. The two lint errors were corrected by loading booking state asynchronously and discarding stale responses when a view unmounts. Existing client-side role checks and registration forms demonstrate workflow design, not production authorization. Use a synthetic dataset, and implement server-side authorization, validated file uploads, hardened session handling and audit logging before any real-world medical use. The companion backend's API paths and local CORS origin were reviewed for compatibility. Live browser-to-backend API calls and deployment have not been tested.
 
 ## Provenance
 
